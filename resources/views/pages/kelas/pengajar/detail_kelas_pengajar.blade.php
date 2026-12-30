@@ -143,14 +143,11 @@
                                     @php
                                         // ID report mengikuti nomor pertemuan sebelumnya
                                         $idreport = $no - 1;
-
                                         $assessment = $pertemuan->kelas->assessment->firstWhere('idreport', $idreport);
-
                                         $sudahAssessment = $assessment !== null;
                                     @endphp
 
                                     <div class="activity">
-
                                         <div class="activity-icon bg-primary text-light shadow-primary">
                                             <i class="fas fa-calendar-alt"></i>
                                         </div>
@@ -166,7 +163,7 @@
                                             <button type="button" class="btn btn-block btn-warning btn-lg mb-2 assessment"
                                                 data-id="{{ $idreport }}" data-idkelas="{{ $pertemuan->kelas->id }}"
                                                 data-bs-toggle="modal" data-bs-target="#assessmentModal"
-                                                {{ $sudahAssessment ? 'disabled' : '' }}>
+                                                {{ $sudahAssessment ? 'disabled' : '' }} disabled>
                                                 <i class="fas fa-clipboard-check"></i>
 
                                                 @if ($sudahAssessment)
